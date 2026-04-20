@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sorting Comparison</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Sorting Algorithm Comparison</h1>
+
+    <form method="POST">
+        <input type="text" name="numbers" placeholder="Enter numbers (e.g. 5 3 8 1)" required>
+        <button type="submit">Compare</button>
+    </form>
+
+    {% if insertion_time is not none %}
+    <div class="results">
+        <h2>Results</h2>
+
+        <h3>Insertion Sort</h3>
+        <p><strong>Sorted Output:</strong> {{ insertion_sorted }}</p>
+        <p><strong>Time Taken:</strong> {{ insertion_time }} seconds</p>
+        <p><strong>Case:</strong> {{ insertion_case_result }}</p>
+
+        <h3>Quick Sort</h3>
+        <p><strong>Sorted Output:</strong> {{ quick_sorted }}</p>
+        <p><strong>Time Taken:</strong> {{ quick_time }} seconds</p>
+        <p><strong>Case:</strong> {{ quick_case_result }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
